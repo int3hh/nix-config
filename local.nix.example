@@ -1,0 +1,7 @@
+{
+  git = {
+    name = "Your Name";
+    email = "you@example.com";
+    signingKey = "~/.ssh/id_ed25519.pub";
+  };
+}
