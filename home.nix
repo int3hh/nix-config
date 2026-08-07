@@ -4,6 +4,7 @@
   username,
   homeDirectory,
   stateVersion,
+  kimi-code,
   ...
 }: let
   localFile = ./local.nix;
@@ -12,6 +13,9 @@
     then import localFile
     else {};
 in {
+  nixpkgs.config.allowUnfree = true; # intelephense
+  nixpkgs.overlays = [kimi-code.overlays.default];
+
   home.username = username;
   home.homeDirectory = homeDirectory;
   home.stateVersion = stateVersion;
@@ -33,6 +37,7 @@ in {
     fd
     goose-cli
     opencode
+    kimi-code
     codespelunker
     forgejo-cli
     xsel
@@ -196,6 +201,9 @@ in {
 
   programs.nixvim = {
     enable = true;
+
+    # Reuse home-manager's pkgs (with allowUnfree) instead of nixvim's own instance
+    nixpkgs.pkgs = pkgs;
 
     globals = {
       mapleader = " ";

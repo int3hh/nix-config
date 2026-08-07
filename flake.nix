@@ -8,11 +8,23 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    kimi-code = {
+      url = "github:noosxe/kimi-code";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    nixvim = {
+      url = "github:nix-community/nixvim";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = {
     nixpkgs,
     home-manager,
+    kimi-code,
+    nixvim,
     ...
   }: let
     system = "x86_64-linux";
@@ -26,9 +38,9 @@
     homeConfigurations.${username} = home-manager.lib.homeManagerConfiguration {
       inherit pkgs;
 
-      modules = [./home.nix];
+      modules = [nixvim.homeModules.nixvim ./home.nix];
 
-      extraSpecialArgs = {inherit username homeDirectory; stateVersion = "25.11";};
+      extraSpecialArgs = {inherit username homeDirectory kimi-code; stateVersion = "25.11";};
     };
   };
 }

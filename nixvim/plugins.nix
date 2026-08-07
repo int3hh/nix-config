@@ -12,7 +12,7 @@
   cmp-nvim-lua.enable = true;
   cmp-path.enable = true;
   luasnip.enable = true;
-  cmp-luasnip.enable = true;
+  cmp_luasnip.enable = true;
 
   efmls-configs = {
     enable = true;
@@ -71,7 +71,7 @@
         enable = true;
       };
 
-      intelephense = {
+      phpantom_lsp = {
         enable = true;
       };
 
