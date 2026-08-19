@@ -1,0 +1,42 @@
+# Generated per-machine by install.sh (nixos-generate-config --no-filesystems).
+# Describes one specific machine's kernel modules, CPU vendor and firmware, so
+# it does not belong in a template repo and would conflict between hosts.
+#
+# NOTE: flakes only see files git knows about, so both files below must be
+# STAGED or the config silently falls back to local.nix.example and skips the
+# hardware import (losing CPU microcode and wifi firmware). install.sh does
+# this for you; if you add them by hand:
+#
+#     git add -f local.nix hardware-configuration.nix
+#
+# Staging is enough. No commit, so neither can land in a push by accident.
+
+# Per-machine identity written by install.sh. Not secret -- the only secret is
+# the password hash, which lives in /etc/nixos-secret, outside the repo.
+local.nix
+
+hardware-configuration.nix
+
+# nix build / nix-build output symlinks
+result
+result-*
+
+# direnv
+.direnv/
+.envrc.local
+
+# editor / OS noise
+*.swp
+*~
+.DS_Store
+
+# Never commit these. Nothing here writes them today -- install.sh puts the
+# password hash in /etc/nixos-secret on the target, outside the repo -- but
+# these patterns stop an accidental copy from being published.
+*.key
+*.pem
+id_ed25519
+id_ed25519.pub
+*password*.hash
+secrets/
+nixos-secret/

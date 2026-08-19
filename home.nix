@@ -31,7 +31,6 @@ in {
     wget
     just
     exiftool
-    gh
     android-tools
     uv
     fd
@@ -53,7 +52,25 @@ in {
 
   programs.lazygit.enable = true;
 
-  programs.ssh.enable = true;
+  programs.ssh = {
+    enable = true;
+
+    # Upstream is removing the implicit defaults; pin them explicitly.
+    enableDefaultConfig = false;
+
+    settings."*" = {
+      AddKeysToAgent = "yes";
+      Compression = false;
+      ControlMaster = "no";
+      ControlPath = "~/.ssh/master-%r@%n:%p";
+      ControlPersist = "no";
+      ForwardAgent = false;
+      HashKnownHosts = false;
+      ServerAliveCountMax = 3;
+      ServerAliveInterval = 60;
+      UserKnownHostsFile = "~/.ssh/known_hosts";
+    };
+  };
 
   programs.fzf.enable = true;
   programs.fzf.enableBashIntegration = true;
@@ -174,16 +191,18 @@ in {
   programs.git = {
     enable = true;
 
-    userName = local.git.name or "Jane Doe";
-    userEmail = local.git.email or "jane.doe@example.com";
-
     signing = {
       key = local.git.signingKey or null;
       signByDefault = (local.git.signingKey or null) != null;
       format = "ssh";
     };
 
-    extraConfig = {
+    settings = {
+      user = {
+        name = local.git.name or "Jane Doe";
+        email = local.git.email or "jane.doe@example.com";
+      };
+
       init.defaultBranch = "master";
       push.autoSetupRemote = true;
     };

@@ -1,0 +1,24 @@
+# Per-machine values. Copy to local.nix and edit, or let install.sh write it.
+#
+# local.nix is gitignored so this repo stays shareable. Nothing here is a
+# secret -- the only real secret is the login password hash, which lives at
+# /etc/nixos-secret/password.hash, outside the repo entirely.
+#
+# IMPORTANT: flakes only see files git knows about. In a git checkout a
+# gitignored local.nix is invisible and the config silently falls back to this
+# example. Staging is enough, no commit required:
+#
+#     git add -f local.nix
+#
+{
+  hostname = "nixos";
+  username = "changeme";
+  fullName = "Change Me";
+
+  gitName = "Change Me";
+  gitEmail = "changeme@example.com";
+
+  # Path under /dev/. Prefer a stable by-id path on real hardware:
+  #   disk/by-id/nvme-Samsung_SSD_980_PRO_2TB_S000000000000
+  disk = "vda";
+}
